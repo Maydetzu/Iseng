@@ -1,0 +1,66 @@
+{
+    "users": [
+      {
+        "id": "1",
+        "name": "Demo User",
+        "email": "demo@spinfortune.com",
+        "phone": "081234567890",
+        "password": "demo123",
+        "verified": true,
+        "balance": 50000,
+        "bonusSpins": 50,
+        "totalWins": 250000,
+        "depositCount": 3,
+        "totalDeposit": 150000,
+        "withdrawalCount": 1,
+        "totalWithdrawal": 100000,
+        "referralCode": "SPIN1234",
+        "vipPoints": 250,
+        "level": 2,
+        "experience": 450,
+        "createdAt": "2023-10-01T10:00:00Z",
+        "lastLogin": "2023-12-15T14:30:00Z"
+      }
+    ],
+    "games": [
+      {
+        "id": "wheel-spin",
+        "name": "Fortune Wheel",
+        "minBet": 1000,
+        "maxBet": 100000,
+        "payouts": [
+          {"symbol": "jackpot", "multiplier": 1000, "probability": 0.01},
+          {"symbol": "x500", "multiplier": 500, "probability": 0.05},
+          {"symbol": "x100", "multiplier": 100, "probability": 0.1},
+          {"symbol": "x50", "multiplier": 50, "probability": 0.15},
+          {"symbol": "x10", "multiplier": 10, "probability": 0.3},
+          {"symbol": "x2", "multiplier": 2, "probability": 0.39}
+        ]
+      }
+    ],
+    "transactions": [
+      {
+        "id": "tx1",
+        "userId": "1",
+        "type": "deposit",
+        "amount": 50000,
+        "method": "bank_transfer",
+        "status": "completed",
+        "timestamp": "2023-12-01T10:00:00Z"
+      }
+    ],
+    "settings": {
+      "maintenance": false,
+      "minDeposit": 10000,
+      "maxDeposit": 10000000,
+      "minWithdrawal": 50000,
+      "maxWithdrawal": 50000000,
+      "withdrawalFee": 0.05,
+      "bonusTerms": {
+        "wageringRequirement": 30,
+        "maxBetWithBonus": 5000,
+        "gameRestrictions": [],
+        "validityDays": 30
+      }
+    }
+  }

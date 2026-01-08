@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lupa Password - Spin Fortune</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .forgot-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .forgot-box {
+            background: rgba(15, 52, 96, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .forgot-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .forgot-header h1 {
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .forgot-header p {
+            color: #a9a9a9;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a9a9a9;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: #4cc9f0;
+            border-color: #4cc9f0;
+            color: white;
+        }
+
+        .step-label {
+            color: #a9a9a9;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-label {
+            color: #4cc9f0;
+            font-weight: bold;
+        }
+
+        .forgot-step {
+            display: none;
+        }
+
+        .forgot-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4cc9f0;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #4cc9f0;
+            outline: none;
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+
+        .forgot-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .forgot-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 201, 240, 0.3);
+        }
+
+        .back-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #a9a9a9;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #a9a9a9;
+        }
+
+        .login-link a {
+            color: #4cc9f0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            color: #4CAF50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff0000;
+            color: #ff6b6b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .resend-otp {
+            color: #4cc9f0;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .timer {
+            color: #FFD700;
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 480px) {
+            .forgot-box {
+                padding: 30px 20px;
+            }
+            
+            .step-label {
+                font-size: 0.8rem;
+            }
+            
+            .otp-input {
+                width: 40px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-container">
+        <div class="forgot-box">
+            <div class="forgot-header">
+                <h1><i class="fas fa-key"></i> LUPA PASSWORD</h1>
+                <p>Reset password akun Spin Fortune Anda</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="steps-container">
+                <div class="step active" id="step1-indicator">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Verifikasi Email</div>
+                </div>
+                <div class="step" id="step2-indicator">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Masukkan OTP</div>
+                </div>
+                <div class="step" id="step3-indicator">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Password Baru</div>
+                </div>
+            </div>
+
+            <!-- Error & Success Messages -->
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+
+            <!-- Step 1: Email Verification -->
+            <div class="forgot-step active" id="step1">
+                <form id="email-form">
+                    <div class="form-group">
+                        <label for="forgot-email">
+                            <i class="fas fa-envelope"></i> Email Terdaftar
+                        </label>
+                        <input type="email" id="forgot-email" placeholder="email@anda.com" required>
+                        <small style="color: #a9a9a9; font-size: 0.8rem;">
+                            Kami akan mengirim kode OTP ke email ini
+                        </small>
+                    </div>
+
+                    <button type="submit" class="forgot-btn">
+                        <i class="fas fa-paper-plane"></i> KIRIM KODE OTP
+                    </button>
+
+                    <button type="button" class="back-btn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div class="forgot-step" id="step2">
+                <p style="color: #a9a9a9; text-align: center; margin-bottom: 20px;">
+                    Kami telah mengirim kode OTP ke email Anda
+                </p>
+
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 1)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 2)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 3)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 4)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 5)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNextOTP(this, 6)">
+                </div>
+
+                <div class="timer" id="otp-timer">
+                    05:00
+                </div>
+
+                <button class="forgot-btn" onclick="verifyForgotOTP()">
+                    <i class="fas fa-check-circle"></i> VERIFIKASI OTP
+                </button>
+
+                <button class="resend-otp" id="resend-otp-btn" onclick="resendForgotOTP()" style="display: none;">
+                    Kirim ulang OTP
+                </button>
+
+                <button type="button" class="back-btn" onclick="backToStep1()">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Verifikasi Email
+                </button>
+            </div>
+
+            <!-- Step 3: New Password -->
+            <div class="forgot-step" id="step3">
+                <form id="new-password-form">
+                    <div class="form-group">
+                        <label for="new-password">
+                            <i class="fas fa-lock"></i> Password Baru
+                        </label>
+                        <input type="password" id="new-password" placeholder="Password baru" required>
+                        <div class="password-strength" style="height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 8px;">
+                            <div class="strength-bar" id="strength-bar" style="height: 100%; width: 0%; background: #ff0000; transition: width 0.3s, background 0.3s;"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-new-password">
+                            <i class="fas fa-lock"></i> Konfirmasi Password Baru
+                        </label>
+                        <input type="password" id="confirm-new-password" placeholder="Ulangi password baru" required>
+                        <small id="password-match" style="color: #a9a9a9; font-size: 0.8rem;"></small>
+                    </div>
+
+                    <button type="submit" class="forgot-btn">
+                        <i class="fas fa-sync-alt"></i> RESET PASSWORD
+                    </button>
+
+                    <button type="button" class="back-btn" onclick="backToStep2()">
+                        <i class="fas fa-arrow-left"></i> Kembali ke OTP
+                    </button>
+                </form>
+            </div>
+
+            <div class="login-link">
+                Ingat password? <a href="login.html">Login di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let currentStep = 1;
+        let userEmail = '';
+        let otpTimer;
+        let timeLeft = 300;
+
+        // Step 1: Email verification
+        document.getElementById('email-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('forgot-email').value.trim();
+            
+            // Check email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('Format email tidak valid');
+                return;
+            }
+            
+            // Check if user exists
+            const users = JSON.parse(localStorage.getItem('spin_users') || '[]');
+            const userExists = users.some(u => u.email === email);
+            
+            if (!userExists) {
+                showError('Email tidak terdaftar');
+                return;
+            }
+            
+            userEmail = email;
+            
+            // Generate OTP
+            const otp = Math.floor(100000 + Math.random() * 900000).toString();
+            localStorage.setItem(`reset_otp_${email}`, otp);
+            localStorage.setItem(`reset_email`, email);
+            
+            // Show success
+            showSuccess(`Kode OTP telah dikirim ke ${email}`);
+            
+            // Move to step 2 after delay
+            setTimeout(() => {
+                goToStep(2);
+            }, 1500);
+        });
+
+        // Step 2: OTP verification
+        function verifyForgotOTP() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const enteredOTP = Array.from(otpInputs).map(input => input.value).join('');
+            
+            const storedOTP = localStorage.getItem(`reset_otp_${userEmail}`);
+            
+            if (enteredOTP === storedOTP) {
+                showSuccess('OTP berhasil diverifikasi');
+                setTimeout(() => {
+                    goToStep(3);
+                }, 1000);
+            } else {
+                showError('Kode OTP tidak valid');
+            }
+        }
+
+        // Step 3: New password
+        document.getElementById('new-password-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-new-password').value;
+            
+            if (newPassword !== confirmPassword) {
+                showError('Password tidak cocok');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                showError('Password minimal 8 karakter');
+                return;
+            }
+            
+            // Update user password in database
+            const users = JSON.parse(localStorage.getItem('spin_users') || '[]');
+            const userIndex = users.findIndex(u => u.email === userEmail);
+            
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword; // In production, hash this
+                localStorage.setItem('spin_users', JSON.stringify(users));
+                
+                // Clear reset data
+                localStorage.removeItem(`reset_otp_${userEmail}`);
+                localStorage.removeItem(`reset_email`);
+                
+                showSuccess('Password berhasil direset!');
+                
+                // Redirect to login after delay
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                showError('Terjadi kesalahan. Silakan coba lagi.');
+            }
+        });
+
+        // Navigation functions
+        function goToStep(step) {
+            currentStep = step;
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((s, i) => {
+                if (i + 1 === step) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+            
+            // Show active step content
+            document.querySelectorAll('.forgot-step').forEach((s, i) => {
+                if (i + 1 === step) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+            
+            // Special handling for each step
+            if (step === 2) {
+                startOTPTimer();
+                // Clear OTP inputs
+                document.querySelectorAll('.otp-input').forEach(input => {
+                    input.value = '';
+                });
+                // Focus first OTP input
+                document.querySelector('.otp-input').focus();
+            } else if (step === 3) {
+                clearInterval(otpTimer);
+            }
+        }
+
+        function backToStep1() {
+            goToStep(1);
+        }
+
+        function backToStep2() {
+            goToStep(2);
+        }
+
+        // OTP timer functions
+        function startOTPTimer() {
+            timeLeft = 300;
+            updateTimerDisplay();
+            
+            otpTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    document.getElementById('resend-otp-btn').style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('otp-timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function resendForgotOTP() {
+            const otp = Math.floor(100000 + Math.random() * 900000).toString();
+            localStorage.setItem(`reset_otp_${userEmail}`, otp);
+            
+            startOTPTimer();
+            document.getElementById('resend-otp-btn').style.display = 'none';
+            
+            showSuccess('Kode OTP baru telah dikirim');
+        }
+
+        // Move to next OTP input
+        function moveToNextOTP(input, nextIndex) {
+            if (input.value.length === 1) {
+                const inputs = document.querySelectorAll('.otp-input');
+                if (nextIndex < inputs.length) {
+                    inputs[nextIndex].focus();
+                }
+            }
+        }
+
+        // Password strength checker
+        document.getElementById('new-password')?.addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('strength-bar');
+            
+            let strength = 0;
+            let color = '#ff0000';
+
+            // Check criteria
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 25;
+
+            // Update strength bar
+            strengthBar.style.width = `${strength}%`;
+            
+            // Update color based on strength
+            if (strength <= 25) {
+                color = '#ff0000';
+            } else if (strength <= 50) {
+                color = '#ff9900';
+            } else if (strength <= 75) {
+                color = '#ffff00';
+            } else {
+                color = '#00ff00';
+            }
+            
+            strengthBar.style.background = color;
+        });
+
+        // Check password match
+        document.getElementById('confirm-new-password')?.addEventListener('input', function(e) {
+            const password = document.getElementById('new-password').value;
+            const confirm = e.target.value;
+            const matchElement = document.getElementById('password-match');
+            
+            if (confirm.length === 0) {
+                matchElement.textContent = '';
+            } else if (password === confirm) {
+                matchElement.textContent = '✓ Password cocok';
+                matchElement.style.color = '#4CAF50';
+            } else {
+                matchElement.textContent = '✗ Password tidak cocok';
+                matchElement.style.color = '#ff0000';
+            }
+        });
+
+        // Show error message
+        function showError(message) {
+            const errorElement = document.getElementById('error-message');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+            
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successElement = document.getElementById('success-message');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+            document.getElementById('error-message').style.display = 'none';
+            
+            setTimeout(() => {
+                successElement.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin Fortune - Menangkan Hadiah Miliaran Rupiah!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Landing Page Specific Styles */
+        .landing-hero {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .winning-counter {
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .counter-title {
+            color: #FFD700;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .counter-numbers {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .counter-item {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .counter-value {
+            font-size: 3rem;
+            color: #FFD700;
+            font-weight: bold;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .counter-label {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .testimonials {
+            margin: 50px auto;
+            max-width: 1000px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,215,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            color: #FFD700;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            margin: 50px 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 2px solid #FFD700;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #FFD700;
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .scrolling-winners {
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 40px auto;
+            max-width: 800px;
+            overflow: hidden;
+        }
+
+        .winners-title {
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .winners-list {
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .winner-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 30px;
+            white-space: nowrap;
+        }
+
+        .winner-amount {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .timer-section {
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .timer-title {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .timer {
+            font-size: 3rem;
+            color: #FF0000;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,0,0,0.5);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .bonus-offer {
+            background: linear-gradient(135deg, #FF0000, #FF4500);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 50px auto;
+            max-width: 800px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .bonus-text {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Particles Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-hero" id="landing-page">
+        <div class="particles" id="particles"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">🎰 SPIN FORTUNE 🎰</h1>
+            <p class="hero-subtitle">
+                <i class="fas fa-star" style="color: #FFD700;"></i>
+                PUTAR RODA, MENANGKAN HADIAH HINGGA <span style="color: #FFD700; font-weight: bold;">1 MILIAR RUPIAH!</span>
+                <i class="fas fa-star" style="color: #FFD700;"></i>
+            </p>
+            
+            <div class="winning-counter">
+                <h3 class="counter-title">
+                    <i class="fas fa-trophy"></i> TOTAL HADIAH TERBAYAR HARI INI:
+                </h3>
+                <div class="counter-numbers">
+                    <div class="counter-item">
+                        <div class="counter-value" id="total-wins">Rp 548.250.000</div>
+                        <div class="counter-label">Hadiah Terbayar</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value" id="total-players">18.942</div>
+                        <div class="counter-label">Pemenang Hari Ini</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-value" id="jackpot-win">23</div>
+                        <div class="counter-label">Jackpot Terbayar</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer Penawaran Terbatas -->
+            <div class="timer-section">
+                <h3 class="timer-title">
+                    <i class="fas fa-clock"></i> PENAWARAN SPESIAL HABIS DALAM:
+                </h3>
+                <div class="timer" id="countdown-timer">29:59</div>
+                <p style="color: #fff; margin-top: 10px;">Daftar sekarang dapat BONUS 100 SPIN GRATIS!</p>
+            </div>
+
+            <!-- Bonus Offer -->
+            <div class="bonus-offer">
+                <p class="bonus-text">
+                    🎁 BONUS NEW PLAYER! 🎁<br>
+                    Deposit Pertama Dapat 200% BONUS + 50 SPIN GRATIS!
+                </p>
+                <button class="cta-button cta-primary" onclick="showRegister()">
+                    <i class="fas fa-gift"></i> DAFTAR SEKARANG & DAPATKAN BONUS!
+                </button>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="feature-title">Instant Win</h4>
+                    <p style="color: #fff;">Menang dalam hitungan detik!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="feature-title">100% Aman</h4>
+                    <p style="color: #fff;">Pembayaran dijamin tepat waktu</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="feature-title">Mobile Friendly</h4>
+                    <p style="color: #fff;">Main di mana saja, kapan saja</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="feature-title">24/7 Support</h4>
+                    <p style="color: #fff;">CS siap membantu kapanpun</p>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <h3 style="color: #FFD700; text-align: center; font-size: 2rem; margin-bottom: 30px;">
+                    <i class="fas fa-comments"></i> TESTIMONI PEMENANG
+                </h3>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Baru main 3 hari langsung menang Rp 12,5 juta! Gak nyangka beneran cair!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">BS</div>
+                            <span>Budi Santoso - Jakarta</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Deposit 50rb dapet bonus, terus spin jackpot 25 juta! Terima kasih Spin Fortune!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SD</div>
+                            <span>Sari Dewi - Bandung</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Sudah 2 bulan main, rata-rata menang 3-5 juta per minggu. Recommended banget!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AR</div>
+                            <span>Andi Rahman - Surabaya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrolling Winners -->
+            <div class="scrolling-winners">
+                <h4 class="winners-title">
+                    <i class="fas fa-trophy"></i> PEMENANG TERBARU
+                </h4>
+                <div class="winners-list">
+                    <div class="winner-item">
+                        <span style="color: #fff;">Rina**</span>
+                        <span class="winner-amount">Rp 5.250.000</span>
+                        <span style="color: #4CAF50;">2 menit lalu</span>
+                    </div>
+                    <div class="winner-item">
+                        <span style="color: #fff;">Fah**</span>
+                        <span class="winner-amount">Rp 12.500.000</span>
+                        <span style="color: #4CAF50;">5 menit lalu</span>
+                    </div>
+                    <div class="winner-item">
+                        <span style="color: #fff;">Dim**</span>
+                        <span class="winner-amount">Rp 3.750.000</span>
+                        <span style="color: #4CAF50;">8 menit lalu</span>
+                    </div>
+                    <div class="winner-item">
+                        <span style="color: #fff;">Ayu**</span>
+                        <span class="winner-amount">Rp 25.000.000</span>
+                        <span style="color: #4CAF50;">15 menit lalu</span>
+                    </div>
+                    <div class="winner-item">
+                        <span style="color: #fff;">Wah**</span>
+                        <span class="winner-amount">Rp 8.300.000</span>
+                        <span style="color: #4CAF50;">22 menit lalu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-section">
+                <div class="cta-buttons">
+                    <button class="cta-button cta-primary" onclick="showRegister()">
+                        <i class="fas fa-user-plus"></i> DAFTAR GRATIS SEKARANG
+                    </button>
+                    <button class="cta-button cta-secondary" onclick="showLogin()">
+                        <i class="fas fa-sign-in-alt"></i> MASUK KE AKUN
+                    </button>
+                </div>
+                <p style="color: #fff; margin-top: 20px; font-size: 0.9rem;">
+                    <i class="fas fa-lock"></i> Data Anda 100% aman & terenkripsi
+                </p>
+            </div>
+
+            <!-- Trust Badges -->
+            <div style="margin-top: 50px; text-align: center;">
+                <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                    <div style="color: #fff; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: #4CAF50;"></i>
+                        <span>Legal & Terdaftar</span>
+                    </div>
+                    <div style="color: #fff; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-shield-alt" style="color: #2196F3;"></i>
+                        <span>SSL Encryption</span>
+                    </div>
+                    <div style="color: #fff; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-clock" style="color: #FFD700;"></i>
+                        <span>Instant Withdrawal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Masuk ke Akun</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="login-email" required placeholder="email@anda.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="login-password" required placeholder="Masukkan password">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="remember-me">
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="javascript:void(0)" onclick="showForgotPassword()" style="color: #4cc9f0;">
+                            Lupa password?
+                        </a>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-sign-in-alt"></i> MASUK
+                    </button>
+                    <div class="form-footer">
+                        <p>Belum punya akun? <a href="javascript:void(0)" onclick="showRegister()" style="color: #FFD700;">Daftar di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
+                <h3 style="color: #000;">
+                    <i class="fas fa-gift"></i> DAFTAR & DAPATKAN BONUS!
+                </h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="bonus-highlight" style="background: #FFD700; color: #000; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                    <i class="fas fa-gift"></i> 
+                    <strong>BONUS SPESIAL: 100 SPIN GRATIS + 200% DEPOSIT PERTAMA!</strong>
+                </div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">
+                            <i class="fas fa-user"></i> Nama Lengkap
+                        </label>
+                        <input type="text" id="reg-name" required placeholder="Nama lengkap Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="reg-email" required placeholder="email@anda.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">
+                            <i class="fas fa-phone"></i> Nomor WhatsApp
+                        </label>
+                        <input type="tel" id="reg-phone" required placeholder="0812-XXXX-XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="reg-password" required placeholder="Minimal 8 karakter">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm">
+                            <i class="fas fa-lock"></i> Konfirmasi Password
+                        </label>
+                        <input type="password" id="reg-confirm" required placeholder="Ulangi password">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <span>Saya setuju dengan <a href="#" style="color: #4cc9f0;">Syarat & Ketentuan</a> dan <a href="#" style="color: #4cc9f0;">Kebijakan Privasi</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000;">
+                        <i class="fas fa-user-plus"></i> DAFTAR & DAPATKAN BONUS
+                    </button>
+                    <div class="form-footer">
+                        <p>Sudah punya akun? <a href="javascript:void(0)" onclick="showLogin()" style="color: #FFD700;">Masuk di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size and position
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 20;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Update counters with animation
+        function updateCounters() {
+            const counters = {
+                'total-wins': 548250000,
+                'total-players': 18942,
+                'jackpot-win': 23
+            };
+            
+            Object.keys(counters).forEach(id => {
+                const element = document.getElementById(id);
+                const target = counters[id];
+                let current = 0;
+                const increment = target / 100;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (id === 'total-wins') {
+                        element.textContent = `Rp ${Math.floor(current).toLocaleString('id-ID')}`;
+                    } else {
+                        element.textContent = Math.floor(current).toLocaleString('id-ID');
+                    }
+                }, 20);
+            });
+        }
+
+        // Countdown timer
+        function startCountdown() {
+            const timerElement = document.getElementById('countdown-timer');
+            let minutes = 29;
+            let seconds = 59;
+            
+            const timer = setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    minutes--;
+                    seconds = 59;
+                }
+                
+                if (minutes < 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = "WAKTU HABIS!";
+                    timerElement.style.color = "#FF0000";
+                    return;
+                }
+                
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Flash effect at 10 minutes
+                if (minutes === 10 && seconds === 0) {
+                    timerElement.style.animation = 'blink 0.5s infinite';
+                }
+            }, 1000);
+        }
+
+        // Modal functions
+        function showLogin() {
+            closeModal();
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function showRegister() {
+            closeModal();
+            document.getElementById('register-modal').style.display = 'flex';
+        }
+
+        function showForgotPassword() {
+            closeModal();
+            alert('Fitur lupa password akan dikirim ke email Anda. Cek email untuk reset password.');
+            // In production, this would redirect to forgot.html
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Initialize landing page
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            updateCounters();
+            startCountdown();
+            
+            // Auto-scroll testimonials
+            setInterval(() => {
+                const winnersList = document.querySelector('.winners-list');
+                const firstItem = winnersList.firstElementChild;
+                winnersList.appendChild(firstItem.cloneNode(true));
+                winnersList.removeChild(firstItem);
+            }, 3000);
+            
+            // Form submissions
+            document.getElementById('login-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In production, this would validate and send to server
+                alert('Login berhasil! Mengarahkan ke dashboard...');
+                // window.location.href = 'dashboard.html';
+            });
+            
+            document.getElementById('register-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In production, this would validate and send to server
+                alert('Pendaftaran berhasil! Bonus 100 spin sudah ditambahkan ke akun Anda.');
+                closeModal();
+            });
+        });
+
+        // Close modal when clicking outside
+        window.onclick = (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>

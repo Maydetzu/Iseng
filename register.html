@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Spin Fortune</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .register-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .register-box {
+            background: rgba(15, 52, 96, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .bonus-banner {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .bonus-banner h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .bonus-banner p {
+            margin: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h1 {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .register-header p {
+            color: #a9a9a9;
+        }
+
+        .register-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .register-form label {
+            display: block;
+            color: #4cc9f0;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .register-form input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .register-form input:focus {
+            border-color: #4cc9f0;
+            outline: none;
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+
+        .password-strength {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            background: #ff0000;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .password-hints {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #a9a9a9;
+        }
+
+        .hint {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+
+        .hint i {
+            font-size: 0.7rem;
+        }
+
+        .hint.valid {
+            color: #4CAF50;
+        }
+
+        .terms-group {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .terms-group label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #a9a9a9;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .terms-group input {
+            width: auto;
+            margin-top: 5px;
+        }
+
+        .terms-group a {
+            color: #4cc9f0;
+            text-decoration: none;
+        }
+
+        .terms-group a:hover {
+            text-decoration: underline;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin: 10px 0 20px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .login-link {
+            text-align: center;
+            color: #a9a9a9;
+        }
+
+        .login-link a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-home a {
+            color: #4cc9f0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff0000;
+            color: #ff6b6b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            color: #4CAF50;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .verification-step {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .verification-step.active {
+            display: block;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .resend-otp {
+            color: #4cc9f0;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        @media (max-width: 480px) {
+            .register-box {
+                padding: 30px 20px;
+            }
+            
+            .bonus-banner h3 {
+                font-size: 1.3rem;
+            }
+            
+            .otp-input {
+                width: 40px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <div class="bonus-banner">
+                <h3><i class="fas fa-gift"></i> BONUS NEW PLAYER!</h3>
+                <p>100 SPIN GRATIS + 200% DEPOSIT PERTAMA</p>
+            </div>
+
+            <div class="register-header">
+                <h1><i class="fas fa-user-plus"></i> DAFTAR AKUN</h1>
+                <p>Bergabunglah dengan ribuan pemenang kami!</p>
+            </div>
+
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+
+            <!-- Step 1: Registration Form -->
+            <div class="verification-step active" id="step1">
+                <form class="register-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Nama Lengkap
+                        </label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="email" placeholder="email@anda.com" required>
+                        <small style="color: #a9a9a9; font-size: 0.8rem;">Kami akan mengirim konfirmasi ke email ini</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Nomor WhatsApp
+                        </label>
+                        <input type="tel" id="phone" placeholder="0812-XXXX-XXXX" required>
+                        <small style="color: #a9a9a9; font-size: 0.8rem;">Untuk notifikasi kemenangan</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="password" placeholder="Minimal 8 karakter" required>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <div class="password-hints">
+                            <div class="hint" id="hint-length">
+                                <i class="fas fa-circle"></i> Minimal 8 karakter
+                            </div>
+                            <div class="hint" id="hint-uppercase">
+                                <i class="fas fa-circle"></i> Mengandung huruf besar
+                            </div>
+                            <div class="hint" id="hint-number">
+                                <i class="fas fa-circle"></i> Mengandung angka
+                            </div>
+                            <div class="hint" id="hint-special">
+                                <i class="fas fa-circle"></i> Mengandung karakter khusus
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">
+                            <i class="fas fa-lock"></i> Konfirmasi Password
+                        </label>
+                        <input type="password" id="confirm-password" placeholder="Ulangi password" required>
+                        <small id="password-match" style="color: #a9a9a9; font-size: 0.8rem;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referral">
+                            <i class="fas fa-user-friends"></i> Kode Referral (Opsional)
+                        </label>
+                        <input type="text" id="referral" placeholder="Masukkan kode referral">
+                        <small style="color: #a9a9a9; font-size: 0.8rem;">Dapatkan bonus tambahan dari teman</small>
+                    </div>
+
+                    <div class="terms-group">
+                        <label>
+                            <input type="checkbox" id="terms" required>
+                            <span>
+                                Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan 
+                                <a href="#">Kebijakan Privasi</a> Spin Fortune. Saya juga menyetujui 
+                                bahwa saya sudah berusia minimal 18 tahun.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="terms-group">
+                        <label>
+                            <input type="checkbox" id="promotions">
+                            <span>
+                                Saya ingin menerima promo, bonus, dan informasi menarik via email & WhatsApp
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-user-plus"></i> DAFTAR & DAPATKAN BONUS
+                    </button>
+
+                    <div class="login-link">
+                        Sudah punya akun? <a href="login.html">Masuk di sini</a>
+                    </div>
+
+                    <div class="back-home">
+                        <a href="index.html">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div class="verification-step" id="step2">
+                <h2 style="color: #FFD700; text-align: center;">
+                    <i class="fas fa-mobile-alt"></i> VERIFIKASI OTP
+                </h2>
+                <p style="color: #a9a9a9; text-align: center;">
+                    Kami telah mengirim kode OTP ke WhatsApp Anda
+                </p>
+                
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 1)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 2)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 3)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 4)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 5)">
+                    <input type="text" class="otp-input" maxlength="1" oninput="moveToNext(this, 6)">
+                </div>
+
+                <p style="color: #a9a9a9; text-align: center; font-size: 0.9rem;">
+                    Kode OTP berlaku selama 5 menit
+                </p>
+
+                <div class="timer" id="otp-timer" style="color: #FFD700; text-align: center; font-size: 1.2rem; margin: 15px 0;">
+                    05:00
+                </div>
+
+                <button class="register-btn" onclick="verifyOTP()">
+                    <i class="fas fa-check-circle"></i> VERIFIKASI OTP
+                </button>
+
+                <button class="resend-otp" id="resend-otp" onclick="resendOTP()" style="display: none;">
+                    Kirim ulang OTP
+                </button>
+
+                <button class="back-home" onclick="goBackToStep1()" style="margin-top: 20px; background: none; border: none; color: #4cc9f0; cursor: pointer;">
+                    <i class="fas fa-arrow-left"></i> Kembali ke pendaftaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let userData = {};
+        let otpTimer;
+        let timeLeft = 300; // 5 minutes in seconds
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('strength-bar');
+            const hints = {
+                length: document.getElementById('hint-length'),
+                uppercase: document.getElementById('hint-uppercase'),
+                number: document.getElementById('hint-number'),
+                special: document.getElementById('hint-special')
+            };
+
+            let strength = 0;
+            let color = '#ff0000';
+
+            // Check criteria
+            const hasLength = password.length >= 8;
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+
+            // Update hints
+            updateHint(hints.length, hasLength);
+            updateHint(hints.uppercase, hasUppercase);
+            updateHint(hints.number, hasNumber);
+            updateHint(hints.special, hasSpecial);
+
+            // Calculate strength
+            strength += hasLength ? 25 : 0;
+            strength += hasUppercase ? 25 : 0;
+            strength += hasNumber ? 25 : 0;
+            strength += hasSpecial ? 25 : 0;
+
+            // Update strength bar
+            strengthBar.style.width = `${strength}%`;
+            
+            // Update color based on strength
+            if (strength <= 25) {
+                color = '#ff0000';
+            } else if (strength <= 50) {
+                color = '#ff9900';
+            } else if (strength <= 75) {
+                color = '#ffff00';
+            } else {
+                color = '#00ff00';
+            }
+            
+            strengthBar.style.background = color;
+        });
+
+        function updateHint(element, isValid) {
+            if (isValid) {
+                element.classList.add('valid');
+                element.querySelector('i').className = 'fas fa-check-circle';
+            } else {
+                element.classList.remove('valid');
+                element.querySelector('i').className = 'fas fa-circle';
+            }
+        }
+
+        // Check password match
+        document.getElementById('confirm-password').addEventListener('input', function(e) {
+            const password = document.getElementById('password').value;
+            const confirm = e.target.value;
+            const matchElement = document.getElementById('password-match');
+            
+            if (confirm.length === 0) {
+                matchElement.textContent = '';
+            } else if (password === confirm) {
+                matchElement.textContent = '✓ Password cocok';
+                matchElement.style.color = '#4CAF50';
+            } else {
+                matchElement.textContent = '✗ Password tidak cocok';
+                matchElement.style.color = '#ff0000';
+            }
+        });
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!name || !email || !phone || !password || !confirm) {
+                showError('Harap isi semua field yang wajib diisi');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showError('Password tidak cocok');
+                return;
+            }
+            
+            if (!terms) {
+                showError('Anda harus menyetujui Syarat & Ketentuan');
+                return;
+            }
+            
+            // Check email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('Format email tidak valid');
+                return;
+            }
+            
+            // Check phone format
+            const phoneRegex = /^[0-9]{10,13}$/;
+            const cleanPhone = phone.replace(/[^0-9]/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                showError('Format nomor WhatsApp tidak valid');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('spin_users') || '[]');
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                showError('Email sudah terdaftar');
+                return;
+            }
+            
+            // Store user data for OTP verification
+            userData = {
+                id: Date.now().toString(),
+                name,
+                email,
+                phone: cleanPhone,
+                password: password, // In production, this should be hashed
+                referral: document.getElementById('referral').value.trim(),
+                promotions: document.getElementById('promotions').checked,
+                createdAt: new Date().toISOString(),
+                bonusSpins: 100,
+                balance: 0,
+                verification: false
+            };
+            
+            // Show OTP verification step
+            showOTPVerification();
+        });
+
+        // Show OTP verification
+        function showOTPVerification() {
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            
+            // Start OTP timer
+            startOTPTimer();
+            
+            // Generate and simulate sending OTP
+            const otp = Math.floor(100000 + Math.random() * 900000).toString();
+            localStorage.setItem(`otp_${userData.phone}`, otp);
+            
+            // In production, send OTP via SMS/WhatsApp API
+            console.log(`OTP for ${userData.phone}: ${otp}`);
+            
+            // Show simulated OTP
+            alert(`[DEMO] OTP untuk ${userData.phone}: ${otp}`);
+        }
+
+        // Go back to step 1
+        function goBackToStep1() {
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            clearInterval(otpTimer);
+        }
+
+        // Start OTP timer
+        function startOTPTimer() {
+            timeLeft = 300;
+            updateTimerDisplay();
+            
+            otpTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    document.getElementById('resend-otp').style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('otp-timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Resend OTP
+        function resendOTP() {
+            const otp = Math.floor(100000 + Math.random() * 900000).toString();
+            localStorage.setItem(`otp_${userData.phone}`, otp);
+            
+            // Reset timer
+            startOTPTimer();
+            document.getElementById('resend-otp').style.display = 'none';
+            
+            alert(`[DEMO] OTP baru untuk ${userData.phone}: ${otp}`);
+        }
+
+        // Verify OTP
+        function verifyOTP() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const enteredOTP = Array.from(otpInputs).map(input => input.value).join('');
+            
+            const storedOTP = localStorage.getItem(`otp_${userData.phone}`);
+            
+            if (enteredOTP === storedOTP) {
+                // OTP verified - complete registration
+                completeRegistration();
+            } else {
+                showError('Kode OTP tidak valid');
+                
+                // Shake animation
+                const otpContainer = document.querySelector('.otp-inputs');
+                otpContainer.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    otpContainer.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // Complete registration
+        function completeRegistration() {
+            // Add user to database
+            const users = JSON.parse(localStorage.getItem('spin_users') || '[]');
+            userData.verification = true;
+            users.push(userData);
+            localStorage.setItem('spin_users', JSON.stringify(users));
+            
+            // Create session
+            const session = {
+                id: userData.id,
+                email: userData.email,
+                name: userData.name,
+                loggedIn: true,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('spin_session', JSON.stringify(session));
+            
+            // Show success message
+            showSuccess('Pendaftaran berhasil! Bonus 100 spin sudah ditambahkan ke akun Anda.');
+            
+            // Redirect to dashboard after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        }
+
+        // Move to next OTP input
+        function moveToNext(input, nextIndex) {
+            if (input.value.length === 1) {
+                const inputs = document.querySelectorAll('.otp-input');
+                if (nextIndex < inputs.length) {
+                    inputs[nextIndex].focus();
+                }
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorElement = document.getElementById('error-message');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successElement = document.getElementById('success-message');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
